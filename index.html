@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2 Months With Riya ❤️</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: linear-gradient(180deg, #0d0610 0%, #1a0918 50%, #0b040c 100%);
+    color: #ffeef4;
+    font-family: Georgia, serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+  }
+
+  /* Soft floating ambient stars */
+  .stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 20% 30%, rgba(255,214,230,0.7), transparent),
+      radial-gradient(1px 1px at 80% 15%, rgba(255,255,255,0.6), transparent),
+      radial-gradient(2px 2px at 45% 70%, rgba(255,153,194,0.5), transparent),
+      radial-gradient(1px 1px at 70% 85%, rgba(255,255,255,0.5), transparent),
+      radial-gradient(1.5px 1.5px at 15% 80%, rgba(255,204,224,0.6), transparent);
+    background-size: 260px 260px;
+    animation: drift 24s linear infinite;
+  }
+  @keyframes drift {
+    from { transform: translateY(0); }
+    to { transform: translateY(-260px); }
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 60px 20px 90px;
+    text-align: center;
+  }
+
+  /* Hero Section */
+  .badge {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #ff99bb;
+    margin-bottom: 12px;
+  }
+  h1 {
+    font-size: clamp(28px, 7vw, 40px);
+    font-weight: normal;
+    color: #fff0f5;
+    text-shadow: 0 0 20px rgba(255, 77, 136, 0.55);
+    margin-bottom: 10px;
+  }
+  .subtitle {
+    font-style: italic;
+    color: rgba(255, 214, 230, 0.8);
+    font-size: 15px;
+    margin-bottom: 28px;
+  }
+
+  /* Live Relationship Counter */
+  .counter-box {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    background: rgba(255, 77, 136, 0.08);
+    border: 1px solid rgba(255, 179, 204, 0.25);
+    border-radius: 16px;
+    padding: 16px 12px;
+    margin-bottom: 50px;
+    backdrop-filter: blur(6px);
+  }
+  .count-num {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: #ffb3cc;
+  }
+  .count-label {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: rgba(255, 224, 236, 0.65);
+    margin-top: 2px;
+  }
+
+  /* Timeline */
+  .timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+    padding-left: 22px;
+    border-left: 2px solid rgba(255, 128, 170, 0.28);
+    text-align: left;
+  }
+  .card {
+    position: relative;
+    background: rgba(255, 240, 246, 0.05);
+    border: 1px solid rgba(255, 179, 204, 0.22);
+    border-radius: 16px;
+    padding: 14px;
+    backdrop-filter: blur(6px);
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.7s ease, transform 0.7s ease, box-shadow 0.4s ease;
+  }
+  .card.visible {
+    opacity: 1;
+    transform: translateY(0);
+    box-shadow: 0 12px 30px rgba(255, 45, 115, 0.14);
+  }
+  .card::before {
+    content: "";
+    position: absolute;
+    left: -30px;
+    top: 24px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ff5e99;
+    box-shadow: 0 0 12px #ff5e99;
+  }
+  .date-tag {
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #ff99bb;
+    margin-bottom: 10px;
+  }
+  .photo-frame {
+    background: #fff;
+    padding: 8px 8px 26px;
+    border-radius: 4px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    margin-bottom: 12px;
+  }
+  .photo-frame img {
+    width: 100%;
+    height: auto;
+    max-height: 380px;
+    object-fit: cover;
+    display: block;
+    border-radius: 2px;
+  }
+  .card h3 {
+    font-size: 18px;
+    font-weight: normal;
+    color: #ffe0ec;
+    margin-bottom: 6px;
+  }
+  .card p {
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: rgba(255, 224, 236, 0.82);
+  }
+
+  /* Final Anniversary Letter Button */
+  .ending {
+    margin-top: 60px;
+    text-align: center;
+  }
+  .letter-btn {
+    background: linear-gradient(135deg, #ff4d88, #c91d5b);
+    color: #fff;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 999px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 14px;
+    letter-spacing: 0.8px;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(255, 77, 136, 0.4);
+  }
+
+  /* Modal */
+  .overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(6, 2, 8, 0.86);
+    backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    z-index: 30;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+  .overlay.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .letter-card {
+    background: linear-gradient(145deg, #240c1b, #12060f);
+    border: 1px solid rgba(255, 179, 204, 0.4);
+    border-radius: 20px;
+    padding: 30px 24px;
+    max-width: 420px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(255, 45, 115, 0.35);
+  }
+  .letter-card h2 {
+    font-size: 22px;
+    font-weight: normal;
+    color: #ffb3cc;
+    margin-bottom: 14px;
+  }
+  .letter-card p {
+    font-size: 15px;
+    line-height: 1.65;
+    color: #f7dce6;
+    margin-bottom: 22px;
+  }
+  .close-btn {
+    background: rgba(255, 77, 136, 0.2);
+    border: 1px solid rgba(255, 179, 204, 0.4);
+    color: #ffe6f0;
+    padding: 9px 22px;
+    border-radius: 999px;
+    font-family: system-ui, -apple-system, sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<div class="stars"></div>
+
+<div class="container">
+  <div class="badge">Happy 2 Months ✨</div>
+  <h1>Our Story So Far</h1>
+  <div class="subtitle">For Riya — every day with you is my favorite chapter</div>
+
+  <!-- Live Counter -->
+  <div class="counter-box">
+    <div><div class="count-num" id="days">00</div><div class="count-label">Days</div></div>
+    <div><div class="count-num" id="hours">00</div><div class="count-label">Hours</div></div>
+    <div><div class="count-num" id="mins">00</div><div class="count-label">Mins</div></div>
+    <div><div class="count-num" id="secs">00</div><div class="count-label">Secs</div></div>
+  </div>
+
+  <!-- 7-Photo Story Timeline -->
+  <div class="timeline">
+    <div class="card">
+      <div class="date-tag">Chapter 1 • Our Very First Photo</div>
+      <div class="photo-frame">
+        <img src="Photo7.jpeg" alt="Our first photo together">
+      </div>
+      <h3>The Secret Beginning</h3>
+      <p>Our very first picture together. You didn't know it yet, and I hadn't found the courage to confess—but my heart had already quietly chosen you.</p>
+    </div>
+
+    <div class="card">
+      <div class="date-tag">Chapter 2 • Goa College Trip</div>
+      <div class="photo-frame">
+        <img src="Photo3.jpeg" alt="Our first Goa trip">
+      </div>
+      <h3>Sun, Waves & Unspoken Words</h3>
+      <p>A whole college trip to Goa, endless laughs, and still keeping my feelings tucked away. Little did you know, you were my favorite part of the entire trip.</p>
+    </div>
+
+    <div class="card">
+      <div class="date-tag">Chapter 3 • Garba Night</div>
+      <div class="photo-frame">
+        <img src="Photo4.jpeg" alt="Garba night">
+      </div>
+      <h3>Lights, Music & You</h3>
+      <p>Surrounded by lights, beats, and festive chaos—yet somehow, you were the only thing I couldn't stop noticing all night.</p>
+    </div>
+
+    <div class="card">
+      <div class="date-tag">Chapter 4 • In the Library</div>
+      <div class="photo-frame">
+        <img src="photo6.jpeg" alt="Random library click">
+      </div>
+      <h3>Zero Studying, 100% Distraction</h3>
+      <p>Just a random click between shelves and books, proving that even in the quietest, most ordinary corners of college, you make everything feel effortless.</p>
+    </div>
+
+    <div class="card">
+      <div class="date-tag">Chapter 5 • By the Lake</div>
+      <div class="photo-frame">
+        <img src="photo5.jpeg" alt="Lakeside photo">
+      </div>
+      <h3>Calm Water, Full Heart</h3>
+      <p>Peaceful views and my favorite company. Sometimes the best memories don't need a big occasion—just you, me, and a quiet lakeside.</p>
+    </div>
+
+    <div class="card">
+      <div class="date-tag">Chapter 6 • Oct 21 • The Proposal</div>
+      <div class="photo-frame">
+        <img src="Photo1.jpeg" alt="The day I proposed">
+      </div>
+      <h3>Finally Saying It Out Loud</h3>
+      <p>The day I stopped hiding what I felt since that very first photo and finally asked you to be mine. Easily the best decision I've ever made.</p>
+    </div>
+
+    <div class="card">
+      <div class="date-tag">Chapter 7 • The Day After</div>
+      <div class="photo-frame">
+        <img src="Photo2.jpeg" alt="Museum photo">
+      </div>
+      <h3>My Favorite Masterpiece</h3>
+      <p>Clicked at the museum the very next day after the proposal. Out of everything in that museum, this picture of us is still my favorite piece of art.</p>
+    </div>
+  </div>
+
+  <div class="ending">
+    <button class="letter-btn" id="openLetter">Open Your 2-Month Note 💌</button>
+  </div>
+</div>
+
+<!-- Secret Letter Modal -->
+<div class="overlay" id="overlay">
+  <div class="letter-card">
+    <h2>Happy 2 Months, Riya ❤️</h2>
+    <p>
+      From our very first photo before I ever confessed, to Goa, Garba night, random library clicks, and October 21 at 1:30 PM when I finally told you how I felt—these past two months have honestly been the best part of my year. Here’s to so many more chapters ahead of us.
+    </p>
+    <button class="close-btn" id="closeLetter">Close ✨</button>
+  </div>
+</div>
+
+<script>
+// Exact proposal date & time: October 21, 2026 at 1:30 PM
+const startDate = new Date("2026-10-21T13:30:00");
+
+function updateCounter() {
+  const now = new Date();
+  const diff = Math.max(0, now - startDate);
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const mins = Math.floor((diff / (1000 * 60)) % 60);
+  const secs = Math.floor((diff / 1000) % 60);
+
+  document.getElementById("days").textContent = days;
+  document.getElementById("hours").textContent = String(hours).padStart(2, "0");
+  document.getElementById("mins").textContent = String(mins).padStart(2, "0");
+  document.getElementById("secs").textContent = String(secs).padStart(2, "0");
+}
+setInterval(updateCounter, 1000);
+updateCounter();
+
+// Scroll reveal animation
+const cards = document.querySelectorAll(".card");
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) entry.target.classList.add("visible");
+  });
+}, { threshold: 0.12 });
+cards.forEach(card => observer.observe(card));
+
+// Letter modal
+const overlay = document.getElementById("overlay");
+document.getElementById("openLetter").addEventListener("click", () => overlay.classList.add("open"));
+document.getElementById("closeLetter").addEventListener("click", () => overlay.classList.remove("open"));
+</script>
+</body>
+</html>
